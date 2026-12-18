@@ -44,8 +44,8 @@ ccdb2 = make_static_extension(
 setup(
     name="comdb2",
     version=about["__version__"],
-    author="Alex Chamberlain",
-    author_email="achamberlai9@bloomberg.net",
+    author="Matt Wozniski",
+    author_email="mwozniski@bloomberg.net",
     packages=["comdb2"],
     install_requires=["pytz; python_version < '3.14'"],
     extras_require={"tests": ["python-dateutil>=2.6.0", "pytest"]},
