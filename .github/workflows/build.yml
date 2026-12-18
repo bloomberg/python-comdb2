@@ -88,10 +88,10 @@ jobs:
           rm bloomberg-comdb2.tar.gz
         '
       - uses: actions/checkout@v7
-      - name: 'Set up Python 3.8'
+      - name: 'Set up Python'
         uses: actions/setup-python@v7  # note that this step overwrites the PKG_CONFIG_PATH variable
         with:
-          python-version: '3.8'  # the lowest version that we support in CI
+          python-version: '3.x'  # Use the latest cached version, excluding pre-releases
       - name: Build sdist
         run: '
           sudo apt-get update &&
