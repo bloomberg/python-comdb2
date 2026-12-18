@@ -109,10 +109,13 @@ jobs:
     name: Test suite
     runs-on: ubuntu-latest
     needs: [build_sdist]
+    env:
+      # Test with uv-managed Pythons, not ones installed on the runner.
+      UV_PYTHON_PREFERENCE: only-managed
     strategy:
       matrix:
         python-version:
-          - '3.15-dev'
+          - '3.15'
           - '3.14'
           - '3.13'
           - '3.12'
@@ -174,17 +177,17 @@ jobs:
             /opt/bb/bin/cdb2sql "$COMDB2_DBNAME" local "create table $table_name { $(cat $table_file) }"
           done
       - name: Set up Python ${{matrix.python-version}}
-        uses: actions/setup-python@v7  # note that this step overwrites the PKG_CONFIG_PATH variable
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "${{matrix.python-version}}"
+          activate-environment: true
       - name: Install python-comdb2 from the sdist
         run: '
           sudo apt-get update &&
           sudo apt-get install -qy pkg-config &&
-          python -m pip install --upgrade pip &&
           PKG_CONFIG_PATH=/opt/bb/lib/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:$PKG_CONFIG_PATH
           LDFLAGS="-Wl,-rpath,/opt/bb/lib"
-          python -m pip install ./python-comdb2-sdist[tests]
+          uv pip install ./python-comdb2-sdist[tests]
         '
       - name: Run Tests
         run: (cd python-comdb2-sdist/tests && python -m pytest -vvv)
